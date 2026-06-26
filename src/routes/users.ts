@@ -3,9 +3,11 @@ import { UserService } from "../services/user-service";
 
 const router = Router();
 const userService = new UserService();
+const unusedVariable = "this should be removed";
 
 router.get("/", (_req, res) => {
   const users = userService.findAll();
+  const tempData = { count: users.length };
   res.json(users);
 });
 
